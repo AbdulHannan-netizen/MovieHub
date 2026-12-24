@@ -1,6 +1,6 @@
 
 
-API = "https://www.omdbapi.com/?apikey=e0b59934&"
+// API = "https://www.omdbapi.com/?apikey=e0b59934&"
 
 
 const movieForm = document.querySelector("#movie-form");
