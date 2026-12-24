@@ -1,11 +1,14 @@
 
 
 // API = "https://www.omdbapi.com/?apikey=e0b59934&"
-
+const API_KEY = "e0b59934"
 
 const movieForm = document.querySelector("#movie-form");
 const movieInput = document.querySelector("#movie-input");
 const movieHub = document.querySelector("#movie-hub")
+
+const menuIcon = document.querySelector("#menu-icon");
+const menu = document.querySelector("#menu")
 
 movieForm.addEventListener("submit",(e)=>{
     e.preventDefault();
@@ -21,7 +24,7 @@ movieForm.addEventListener("submit",(e)=>{
 
 async function searchMovies(movieName){
     movieHub.innerHTML=`<span class="loader"></span> `
-    let response =await fetch(`https://www.omdbapi.com/?apikey=e0b59934&s=${movieName}`);
+    let response =await fetch(`https://www.omdbapi.com/?apikey=${API_KEY}&s=${encodeURIComponent(movieName)}`);
     let data = await response.json();
     console.log(data);
     if(data.Response === "True"){
@@ -66,3 +69,7 @@ movieHub.addEventListener("click",(e)=>{
 
 
 
+menuIcon.addEventListener("click",(e)=>{
+    e.stopPropagation();
+    menu.classList.toggle("hidden");
+})

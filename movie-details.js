@@ -2,6 +2,7 @@ const params = new URLSearchParams(location.search);
 const imdbID = params.get("id").trim()
 const movieDetail = document.querySelector("#movie-detail");
 
+const API_KEY = "e0b59934"
 
 if(imdbID){
     searchMovie()
@@ -10,7 +11,7 @@ if(imdbID){
 
 async function searchMovie(){
     movieDetail.innerHTML=`<span class="loader"></span> `
-    let response =await fetch(`https://www.omdbapi.com/?apikey=e0b59934&i=${imdbID}&plot=full`);
+    let response =await fetch(`https://www.omdbapi.com/?apikey=${API_KEY}&i=${imdbID}&plot=full`);
     let data = await response.json();
     console.log(data);
     
@@ -18,7 +19,7 @@ async function searchMovie(){
         displayMovie(data);
     }
     else{
-        movieHub.innerHTML=`<p> ${data.Error}  </p>`
+        movieDetail.innerHTML=`<p> ${data.Error}  </p>`
     }
 }
 

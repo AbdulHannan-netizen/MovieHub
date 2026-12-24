@@ -33,3 +33,851 @@
     transform: rotate(360deg);
   }
 }
+
+
+.hidden{
+  display:none;
+}
+
+```css
+/* ==================================================
+   1. GLOBAL STYLES - BOTH PAGES
+================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: #f8fafc;
+
+    background:
+        radial-gradient(circle at 10% 10%, #25113e, transparent 35%),
+        radial-gradient(circle at 90% 60%, #1b1233, transparent 35%),
+        #080811;
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #0c0b18;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(#9333ea, #ec4899);
+    border-radius: 20px;
+}
+
+
+/* ==================================================
+   2. HOMEPAGE NAVBAR
+================================================== */
+
+body:has(#movie-hub) > div:first-child {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+body:has(#movie-hub) > div:first-child > div {
+    min-height: 70px;
+    align-items: center;
+
+    background: linear-gradient(
+        110deg,
+        #581c87,
+        #be185d,
+        #7e22ce,
+        #581c87
+    );
+
+    background-size: 300% 300%;
+    animation: navbarGradient 10s ease infinite;
+
+    box-shadow: 0 5px 25px rgba(147, 51, 234, 0.25);
+}
+
+@keyframes navbarGradient {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+body:has(#movie-hub) h1 {
+    transition: 0.3s ease;
+}
+
+body:has(#movie-hub) > div:first-child h1:hover {
+    text-shadow: 0 0 15px white;
+}
+
+#menu-icon {
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+#menu-icon:hover {
+    transform: scale(1.15);
+}
+
+#menu {
+    z-index: 2000;
+    min-width: 210px;
+    padding: 12px;
+    border-radius: 12px;
+
+    background: rgba(30, 15, 48, 0.97);
+    backdrop-filter: blur(15px);
+
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+}
+
+
+/* ==================================================
+   3. HOMEPAGE SEARCH BAR
+================================================== */
+
+body:has(#movie-hub) > div:nth-of-type(2) {
+    max-width: 850px;
+    padding: 75px 25px;
+    animation: fadeUp 0.8s ease both;
+}
+
+#movie-form {
+    width: 100%;
+    border-radius: 12px;
+    box-shadow: 0 0 25px rgba(168, 85, 247, 0.15);
+    transition: 0.3s ease;
+}
+
+#movie-form:focus-within {
+    box-shadow: 0 0 25px rgba(168, 85, 247, 0.4);
+}
+
+#movie-input {
+    min-width: 0;
+    width: 100%;
+    padding: 14px 16px;
+
+    background: #f1eafa;
+    color: #181026;
+
+    border: 2px solid #7e22ce;
+    border-right: none;
+    border-radius: 12px 0 0 12px;
+
+    outline: none;
+    font-size: 15px;
+    transition: 0.3s ease;
+}
+
+#movie-input:focus {
+    border-color: #ec4899;
+    background: white;
+}
+
+#movie-form button {
+    color: white;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+
+    background: linear-gradient(135deg, #9333ea, #db2777);
+
+    transition: 0.3s ease;
+}
+
+#movie-form button:hover {
+    transform: scale(1.04);
+    box-shadow: 0 0 20px rgba(236, 72, 153, 0.5);
+}
+
+#movie-form button:active {
+    transform: scale(0.95);
+}
+
+
+/* ==================================================
+   4. HOMEPAGE MOVIE GRID
+================================================== */
+
+#movie-hub {
+    padding: 10px 40px 70px;
+    gap: 30px;
+    perspective: 1200px;
+}
+
+#movie-hub > div {
+    position: relative;
+    width: 230px;
+    overflow: hidden;
+
+    border-radius: 15px;
+    border: 1px solid rgba(168, 85, 247, 0.22);
+
+    background: #171426;
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
+
+    animation: fadeUp 0.65s ease both;
+
+    transition:
+        transform 0.4s ease,
+        box-shadow 0.4s ease,
+        border-color 0.4s ease;
+}
+
+#movie-hub > div:hover {
+    transform: translateY(-12px) scale(1.035);
+
+    border-color: #c084fc;
+
+    box-shadow:
+        0 15px 35px rgba(147, 51, 234, 0.3),
+        0 0 20px rgba(236, 72, 153, 0.15);
+}
+
+#movie-hub > div > div:first-child {
+    width: 100%;
+    height: 320px;
+    overflow: hidden;
+    background: #242238;
+}
+
+#movie-hub img {
+    display: block;
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    transition: transform 0.6s ease;
+}
+
+#movie-hub > div:hover img {
+    transform: scale(1.12);
+}
+
+#movie-hub > div > div:last-child {
+    padding: 16px 12px;
+    background: linear-gradient(180deg, #20182e, #11101d);
+}
+
+#movie-hub p:first-child {
+    color: #f8fafc;
+    font-size: 17px;
+    font-weight: 750;
+    margin-bottom: 8px;
+    transition: color 0.3s ease;
+}
+
+#movie-hub > div:hover p:first-child {
+    color: #d8b4fe;
+}
+
+#movie-hub p:last-child {
+    color: #c084fc;
+    font-size: 14px;
+}
+
+
+/* ==================================================
+   5. MOVIE DETAILS PAGE
+================================================== */
+
+/* Main page heading */
+
+body:has(#movie-detail) > h1 {
+    width: fit-content;
+    margin: 45px auto 35px;
+
+    font-size: clamp(28px, 4vw, 38px);
+    font-weight: 800;
+    letter-spacing: 1px;
+
+    background: linear-gradient(90deg, #c084fc, #f472b6);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+
+    animation: fadeUp 0.7s ease both;
+}
+
+
+/* Main details container */
+
+#movie-detail {
+    width: min(1100px, 92%);
+    margin: 0 auto 70px;
+
+    display: grid;
+    grid-template-columns: 330px 1fr;
+    gap: 40px;
+
+    padding: 35px;
+
+    background: rgba(25, 20, 43, 0.78);
+    border: 1px solid rgba(168, 85, 247, 0.25);
+    border-radius: 22px;
+
+    box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.4),
+        0 0 35px rgba(147, 51, 234, 0.08);
+
+    backdrop-filter: blur(15px);
+
+    animation: fadeUp 0.8s ease both;
+}
+
+
+/* ==================================================
+   6. DETAILS POSTER
+================================================== */
+
+#movie-detail > div:first-child {
+    position: relative;
+
+    width: 100%;
+    height: fit-content;
+
+    overflow: hidden;
+    border-radius: 16px;
+
+    background: #20182e;
+
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+
+    transition: 0.4s ease;
+}
+
+#movie-detail > div:first-child:hover {
+    transform: translateY(-7px);
+
+    box-shadow:
+        0 20px 40px rgba(147, 51, 234, 0.3),
+        0 0 25px rgba(236, 72, 153, 0.15);
+}
+
+#movie-detail > div:first-child img {
+    display: block;
+
+    width: 100%;
+    height: auto;
+    min-height: 350px;
+    max-height: 520px;
+
+    object-fit: cover;
+
+    transition: transform 0.6s ease;
+}
+
+#movie-detail > div:first-child:hover img {
+    transform: scale(1.04);
+}
+
+
+/* ==================================================
+   7. MOVIE TITLE AND YEAR
+================================================== */
+
+#movie-detail > div:nth-child(2) {
+    min-width: 0;
+}
+
+#movie-detail h2 {
+    margin-bottom: 15px;
+
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 800;
+    line-height: 1.15;
+
+    color: white;
+
+    transition: color 0.3s ease;
+}
+
+#movie-detail h2:hover {
+    color: #d8b4fe;
+}
+
+/* Year added through JavaScript */
+
+#movie-detail .movie-year {
+    display: inline-block;
+
+    margin-bottom: 20px;
+    padding: 5px 14px;
+
+    color: #e9d5ff;
+    font-size: 15px;
+    font-weight: 700;
+
+    background: rgba(147, 51, 234, 0.2);
+    border: 1px solid rgba(192, 132, 252, 0.4);
+    border-radius: 20px;
+}
+
+
+/* ==================================================
+   8. MOVIE METADATA
+================================================== */
+
+#movie-detail > div:nth-child(2) > section:first-of-type {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+
+    margin: 15px 0 25px;
+}
+
+#movie-detail > div:nth-child(2) > section:first-of-type p {
+    padding: 8px 12px;
+
+    color: #e9d5ff;
+    font-size: 13px;
+    font-weight: 600;
+
+    background: rgba(147, 51, 234, 0.15);
+    border: 1px solid rgba(192, 132, 252, 0.25);
+    border-radius: 8px;
+
+    transition: 0.3s ease;
+}
+
+#movie-detail > div:nth-child(2) > section:first-of-type p:hover {
+    background: rgba(147, 51, 234, 0.35);
+    transform: translateY(-3px);
+}
+
+/* IMDb rating */
+
+#movie-detail > div:nth-child(2) > section:first-of-type p:nth-child(5) {
+    color: #facc15;
+    background: rgba(250, 204, 21, 0.1);
+    border-color: rgba(250, 204, 21, 0.35);
+}
+
+
+/* ==================================================
+   9. PLOT OVERVIEW
+================================================== */
+
+#movie-detail > div:nth-child(2) > div:first-of-type {
+    margin: 25px 0;
+    padding: 20px;
+
+    background: rgba(255, 255, 255, 0.035);
+    border-left: 3px solid #a855f7;
+
+    border-radius: 10px;
+
+    transition: 0.3s ease;
+}
+
+#movie-detail > div:nth-child(2) > div:first-of-type:hover {
+    background: rgba(147, 51, 234, 0.1);
+    border-left-color: #ec4899;
+}
+
+#movie-detail > div:nth-child(2) > div:first-of-type p:first-child {
+    margin-bottom: 12px;
+
+    color: #c084fc;
+    font-size: 19px;
+    font-weight: 750;
+}
+
+#movie-detail > div:nth-child(2) > div:first-of-type p:last-child {
+    color: #cbd5e1;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+
+/* ==================================================
+   10. DIRECTOR AND WRITER
+================================================== */
+
+#movie-detail > div:nth-child(2) > div:nth-of-type(2) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+
+    margin: 25px 0;
+}
+
+#movie-detail > div:nth-child(2) > div:nth-of-type(2) section {
+    min-width: 0;
+    padding: 16px;
+
+    background: rgba(147, 51, 234, 0.09);
+    border: 1px solid rgba(168, 85, 247, 0.2);
+    border-radius: 10px;
+
+    transition: 0.3s ease;
+}
+
+#movie-detail > div:nth-child(2) > div:nth-of-type(2) section:hover {
+    transform: translateY(-5px);
+    border-color: #a855f7;
+    background: rgba(147, 51, 234, 0.16);
+}
+
+
+/* ==================================================
+   11. ACTORS
+================================================== */
+
+#movie-detail > div:nth-child(2) > div:nth-of-type(3) {
+    margin: 20px 0;
+    padding: 18px;
+
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid rgba(168, 85, 247, 0.2);
+    border-radius: 10px;
+
+    transition: 0.3s ease;
+}
+
+#movie-detail > div:nth-child(2) > div:nth-of-type(3):hover {
+    border-color: #a855f7;
+    transform: translateY(-3px);
+}
+
+
+/* ==================================================
+   12. LANGUAGE AND COUNTRY
+================================================== */
+
+#movie-detail > div:nth-child(2) > div:nth-of-type(4) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+
+    margin: 20px 0;
+}
+
+#movie-detail > div:nth-child(2) > div:nth-of-type(4) section {
+    min-width: 0;
+    padding: 16px;
+
+    background: rgba(236, 72, 153, 0.07);
+    border: 1px solid rgba(236, 72, 153, 0.2);
+    border-radius: 10px;
+
+    transition: 0.3s ease;
+}
+
+#movie-detail > div:nth-child(2) > div:nth-of-type(4) section:hover {
+    transform: translateY(-5px);
+    border-color: #ec4899;
+}
+
+
+/* Information card typography */
+
+#movie-detail > div:nth-child(2) > div:nth-of-type(2) section p:first-child,
+#movie-detail > div:nth-child(2) > div:nth-of-type(3) p:first-child,
+#movie-detail > div:nth-child(2) > div:nth-of-type(4) section p:first-child {
+    margin-bottom: 8px;
+
+    color: #c084fc;
+    font-size: 13px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+#movie-detail > div:nth-child(2) > div:nth-of-type(2) section p:last-child,
+#movie-detail > div:nth-child(2) > div:nth-of-type(3) p:last-child,
+#movie-detail > div:nth-child(2) > div:nth-of-type(4) section p:last-child {
+    color: #e2e8f0;
+    font-size: 14px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+#movie-detail > div:nth-child(2) > div:nth-of-type(3) p:first-child {
+    font-size: 15px;
+}
+
+
+/* ==================================================
+   13. IMDB BUTTON
+================================================== */
+
+#movie-detail button {
+    margin-top: 20px;
+    padding: 13px 25px;
+
+    border: none;
+    border-radius: 10px;
+
+    background: linear-gradient(135deg, #9333ea, #db2777);
+
+    box-shadow: 0 5px 20px rgba(147, 51, 234, 0.25);
+
+    cursor: pointer;
+
+    transition: 0.3s ease;
+}
+
+#movie-detail button a {
+    color: white;
+    font-size: 14px;
+    font-weight: 750;
+    text-decoration: none;
+}
+
+#movie-detail button:hover {
+    transform: translateY(-4px) scale(1.04);
+
+    background: linear-gradient(135deg, #a855f7, #ec4899);
+
+    box-shadow: 0 8px 25px rgba(236, 72, 153, 0.4);
+}
+
+#movie-detail button:active {
+    transform: scale(0.95);
+}
+
+
+/* ==================================================
+   14. LOADING ANIMATION
+================================================== */
+
+.loader {
+    display: block;
+
+    width: 55px;
+    height: 55px;
+
+    margin: 100px auto;
+
+    border: 5px solid rgba(192, 132, 252, 0.2);
+    border-top-color: #c084fc;
+    border-right-color: #ec4899;
+
+    border-radius: 50%;
+
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* ==================================================
+   15. ERROR MESSAGE
+================================================== */
+
+#movie-detail > p {
+    grid-column: 1 / -1;
+
+    padding: 30px;
+    text-align: center;
+
+    color: #fca5a5;
+    font-size: 18px;
+    font-weight: 600;
+
+    background: rgba(220, 38, 38, 0.1);
+    border: 1px solid rgba(248, 113, 113, 0.3);
+    border-radius: 12px;
+}
+
+
+/* ==================================================
+   16. COMMON ANIMATIONS
+================================================== */
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ==================================================
+   17. TABLET RESPONSIVENESS
+================================================== */
+
+@media (max-width: 850px) {
+
+    #movie-detail {
+        grid-template-columns: 260px 1fr;
+        gap: 25px;
+        padding: 25px;
+    }
+
+    #movie-detail > div:first-child img {
+        min-height: 300px;
+    }
+
+    #movie-hub {
+        padding: 10px 20px 50px;
+        gap: 22px;
+    }
+
+    #movie-hub > div {
+        width: 200px;
+    }
+
+    #movie-hub > div > div:first-child {
+        height: 290px;
+    }
+}
+
+
+/* ==================================================
+   18. MOBILE RESPONSIVENESS
+================================================== */
+
+@media (max-width: 600px) {
+
+    #movie-detail {
+        width: 94%;
+
+        grid-template-columns: 1fr;
+        gap: 25px;
+
+        padding: 18px;
+        margin-bottom: 40px;
+    }
+
+    #movie-detail > div:first-child {
+        width: min(100%, 280px);
+        margin: 0 auto;
+    }
+
+    #movie-detail > div:first-child img {
+        min-height: 0;
+        max-height: 400px;
+    }
+
+    #movie-detail h2 {
+        font-size: 29px;
+    }
+
+    #movie-detail > div:nth-child(2) > section:first-of-type {
+        gap: 8px;
+    }
+
+    #movie-detail > div:nth-child(2) > section:first-of-type p {
+        font-size: 12px;
+        padding: 7px 9px;
+    }
+
+    #movie-detail > div:nth-child(2) > div:first-of-type {
+        padding: 15px;
+    }
+
+    #movie-detail > div:nth-child(2) > div:first-of-type p:last-child {
+        font-size: 14px;
+    }
+
+    #movie-detail > div:nth-child(2) > div:nth-of-type(2),
+    #movie-detail > div:nth-child(2) > div:nth-of-type(4) {
+        gap: 10px;
+    }
+
+    #movie-hub {
+        padding: 10px 12px 40px;
+        gap: 15px;
+    }
+
+    #movie-hub > div {
+        width: calc(50% - 10px);
+    }
+
+    #movie-hub > div > div:first-child {
+        height: 235px;
+    }
+
+    #movie-hub p:first-child {
+        font-size: 14px;
+    }
+
+    #movie-hub p:last-child {
+        font-size: 13px;
+    }
+
+    body:has(#movie-hub) > div:nth-of-type(2) {
+        padding: 35px 15px;
+    }
+
+    #movie-form button {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    #movie-input {
+        padding: 12px 8px;
+        font-size: 12px;
+    }
+}
+
+
+/* ==================================================
+   19. SMALL MOBILE SCREENS
+================================================== */
+
+@media (max-width: 350px) {
+
+    #movie-detail {
+        padding: 12px;
+    }
+
+    #movie-detail > div:nth-child(2) > div:nth-of-type(2),
+    #movie-detail > div:nth-child(2) > div:nth-of-type(4) {
+        grid-template-columns: 1fr;
+    }
+
+    #movie-hub > div {
+        width: calc(50% - 8px);
+    }
+
+    #movie-hub > div > div:first-child {
+        height: 190px;
+    }
+}
+
+
+/* ==================================================
+   20. REDUCED MOTION
+================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+```
