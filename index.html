@@ -9,8 +9,8 @@
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 </head>
 
-<body>
-    <div class="bg-transparent text-slate-100 select-none">
+<body class="bg-gradient-to-tl from-blue-500 to-blue-950">
+    <div class="sticky top-0 z-10  bg-transparent text-slate-100 select-none">
         <div class="bg-linear-to-r from-purple-700 via-pink-600 to-purple-700  justify-between flex px-4 py-3">
 
             <div class="flex gap-3">
@@ -20,25 +20,26 @@
                 </svg>
 
 
-                <h1 class="font-semibold tracking-wider">MovieHub</h1>
+                <h1 class="font-semibold font-mono tracking-wider">MovieHub</h1>
 
 
 
             </div>
-            <div class="relative sm:hidden">
+            <div id="menu-div" class="relative sm:hidden">
                 <svg id="menu-icon" class="w-6 h-6 text-slate-200" fill="none" stroke="currentColor" stroke-width="2"
                     viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
                 </svg>
+                
                 <div class="flex">
-                    <div class="hidden flex items-center flex-col bg-pink-400 max-w-fit max-h-fit px-1 py-2 absolute top-8 right-6 "
+                    <div class="hidden  items-center flex-col bg-blue-900 max-w-fit max-h-fit px-1 py-2 absolute top-8 right-6 rounded-sm"
                         id="menu">
-                        <h2 class="text-black text-xl font-semibold font-serif">MENU</h2>
+                        <h2 class="text-purple-100 text-center text-xl font-semibold font-serif my-2">MENU</h2>
                         <ul
-                            class="*:transition *:px-15 *:py-2 *:border-2 *:border-purple-300 *:bg-pink-400 *:rounded-sm *:border- *:m-1 *:hover:bg-purple-500 *:hover:text-black *:hover:font-medium *:w-50 *:text-center">
-                            <li >Home</li>
-                            <li><a href="">Search</a></li>
-                            <li>About</li>
+                            class="*:transition  *:border-2 *:border-purple-300 *:bg-pink-400 *:rounded-sm *:border- *:m-1 *:hover:bg-purple-500 *:hover:text-black *:hover:font-medium  *:text-center">
+                            <li><a href="#home" class="px-15 py-1 block">Home</a></li>
+                            <li><a href="#search" class="px-15 py-1 block">Search</a></li>
+                            <li><a href="#about" class="px-15 py-1 block">About</a></li>
                         </ul>
                     </div>
                 </div>
@@ -50,12 +51,38 @@
 
 
     </div>
-    <div class=" max-w-md px-10 py-20 m-auto">
-        <form class=" justify-center  flex" id="movie-form"  action="">
-            <input id="movie-input" class="rounded-tl-lg rounded-bl-lg border-2 border-slate-700 bg-purple-100 w-2/3 px-1 py-2 font-serif " type="text" placeholder="Search movie (e.g. Inception, The Matrix)...">
-            <button class="rounded-tr-lg rounded-br-lg transitio duration-300 hover:bg-pink-600  bg-purple-500 px-10 py-1 border-2 border-l-0 border-slate-700" >Search</button>
 
 
+
+
+    <div id="home" class="bg-gray-800 text-white md:h-135 sm:h-125 h-115 p-6 pt-15 sm:p-10 md:p-20 flex gap-2">
+        <div class=" sm:w-1/2">
+            <h1 class="text-4xl sm:5xl   md:text-6xl font-mono mb-8">MovieHub</h1>
+            <div class="pl-5 sm:pl-10 w-full sm:w-120">
+                <h2 class="text-3xl sm:4xl   md:text-5xl pb-5 text-purple-500">Discover Your Next Favorite.</h2>
+                <p class="text-lg sm:xl   md:text-2xl pb-5 text-pink-500">Every search leads to a new story.</p>
+                <p class="text-pink-200">From iconic classics to the latest blockbusters, explore the world of cinema
+                    and find the perfect movie for every mood.</p>
+            </div>
+        </div>
+        <div class="hidden show_img  justify-center  items-center ">
+            <img src="home_img.png"  alt="">
+        </div>
+    </div>
+
+
+
+
+    <div class=" max-w-md px-10 py-10 sm:py-20 m-auto" id="search">
+        <form class=" justify-center  flex flex-col gap-10 sm:gap-20" id="movie-form" action="">
+            <h2 class=" font-mono  text-white font-bold text-3xl sm:4xl   md:text-5xl text-center ">Search</h2>
+            <div class="flex "> <input id="movie-input"
+                    class="rounded-tl-lg rounded-bl-lg border-2 border-slate-700 bg-purple-100 w-2/3 px-1 py-2 font-serif "
+                    type="text" placeholder="Search movie (e.g. Inception, The Matrix)...">
+                <button
+                    class="rounded-tr-lg rounded-br-lg transitio duration-300 hover:bg-pink-600  bg-purple-500 px-10 py-1 border-2 border-l-0 border-slate-700">Search</button>
+
+            </div>
         </form>
     </div>
 
@@ -66,43 +93,18 @@
     Type:"movie"
     Year:"2021"
     imdbID:"tt10295212" -->
-    <div id="movie-hub" class="gap-5 flex flex-wrap justify-center text-center">
-        <div>
+    <div id="movie-hub"
+        class="p-5 gap-5 flex flex-wrap justify-center text-center *:w-40 *:sm:w-60 *:bg-black *:text-white *:border-e-slate-100 *:font-semibold *:p-2 *:duration-500  *:border-4 **:rounded-xl *:hover:scale-105 text-sm sm:text-md md:text-lg">
+        <!-- <div>
             <div>
-                <img src="https://m.media-amazon.com/images/M/MV5BZTAzNzg0OGUtZmY1My00Y2VmLTk2YzYtNDU3MjlmNzU5ZjE3XkEyXkFqcGc@._V1_QL75_UY562_CR21,0,380,562_.jpg" alt="not found">
+                <img src="https://m.media-amazon.com/images/M/MV5BZTAzNzg0OGUtZmY1My00Y2VmLTk2YzYtNDU3MjlmNzU5ZjE3XkEyXkFqcGc@._V1_QL75_UY562_CR21,0,380,562_.jpg"
+                    alt="not found">
             </div>
             <div>
                 <p>Shershaah</p>
                 <p>2021</p>
             </div>
-        </div>
-        <div>
-            <div>
-                <img src="https://m.media-amazon.com/images/M/MV5BZTAzNzg0OGUtZmY1My00Y2VmLTk2YzYtNDU3MjlmNzU5ZjE3XkEyXkFqcGc@._V1_QL75_UY562_CR21,0,380,562_.jpg" alt="not found">
-            </div>
-            <div>
-                <p>Shershaah</p>
-                <p>2021</p>
-            </div>
-        </div>
-        <div>
-            <div>
-                <img src="https://m.media-amazon.com/images/M/MV5BZTAzNzg0OGUtZmY1My00Y2VmLTk2YzYtNDU3MjlmNzU5ZjE3XkEyXkFqcGc@._V1_QL75_UY562_CR21,0,380,562_.jpg" alt="not found">
-            </div>
-            <div>
-                <p>Shershaah</p>
-                <p>2021</p>
-            </div>
-        </div>
-        <div>
-            <div>
-                <img src="https://m.media-amazon.com/images/M/MV5BZTAzNzg0OGUtZmY1My00Y2VmLTk2YzYtNDU3MjlmNzU5ZjE3XkEyXkFqcGc@._V1_QL75_UY562_CR21,0,380,562_.jpg" alt="not found">
-            </div>
-            <div>
-                <p>Shershaah</p>
-                <p>2021</p>
-            </div>
-        </div>
+        </div> -->
     </div>
 
 
